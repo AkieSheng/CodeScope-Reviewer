@@ -1,0 +1,22 @@
+{
+  "name": "@codescope/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./dist/index.js" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx --tsconfig ../../tsconfig.json src/index.ts",
+    "test": "tsx --tsconfig ../../tsconfig.json --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@codescope/shared": "workspace:*",
+    "@fastify/static": "^8.3.0",
+    "fastify": "^5.6.0",
+    "ignore": "^7.0.18",
+    "tree-sitter-wasm": "2.0.5",
+    "undici": "^7.0.0",
+    "web-tree-sitter": "0.27.3",
+    "zod": "^4.1.12"
+  }
+}
