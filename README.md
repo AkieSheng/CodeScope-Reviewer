@@ -1,22 +1,24 @@
 # CodeScope
 
-Local-first read-only semantic code reviewer for C++, GLSL, TypeScript/JavaScript, and Python.
+English | [简体中文](README.zh-CN.md)
 
-## Launch on Windows
+Local-first, read-only semantic code reviewer for C++, GLSL, TypeScript/JavaScript, and Python.
 
-Install Node.js 24 and run `pnpm install && pnpm build` from a fresh checkout. Double-click **`CodeScope.vbs`** to launch with the console hidden, or **`CodeScope.cmd`** to keep it visible. The launcher rebuilds if any package output is missing. Startup errors are logged to `%LOCALAPPDATA%\codescope\launch.log`.
+## Quick Start (Windows)
 
-CodeScope restores your last available workspace. On the welcome screen, browse for a folder, paste its path, or choose a recent workspace. Click the workspace name in the toolbar to switch at any time.
+Install Node.js 24 and run `pnpm install && pnpm build` after cloning. Double-click **`CodeScope.vbs`** to launch with the console hidden, or **`CodeScope.cmd`** to keep it visible. Missing build outputs are rebuilt automatically, and startup failures are written to `%LOCALAPPDATA%\codescope\launch.log`.
+
+CodeScope restores your last opened workspace or displays the workspace picker. Browse via the native folder dialog, explore directories in-browser, paste a path, or switch from Recent Workspaces at any time via the toolbar.
 
 ## Features
 
-- **Read-only repository viewer.** CodeScope binds to `127.0.0.1` with a per-session bearer token, a Host check, and repository-scoped file access. Settings, review data, and caches live in local user data (`%LOCALAPPDATA%\codescope` on Windows).
-- **Source and Git review.** Eight Shiki themes, AST outlines, Skeleton/Diff/Full folding, and raw-source copy across folded blocks. Review Working, Staged, HEAD, or Branch changes inline or side by side, with whitespace filtering and semantic diff badges.
-- **Navigation and diagnostics.** Ctrl+Click opens inline definition Peek. Calls, Types, and Files ego graphs show changed and impacted nodes. Six built-in AST rules and explicitly approved external checkers surface diagnostics in the gutter and Inspector.
-- **Explain and Sidecar.** Copy local AST context with cross-file callees without an API key. Fast and Deep explanations stream from an OpenAI-compatible provider with a cloud approval gate, a Local Only option, and a prompt cache. Deep review includes repository conventions such as `AGENTS.md`. Import a Sidecar JSON to populate the Guide with curated symbol intent, tradeoffs, and risks.
-- **Review notes and tags.** Optional commit, file, and symbol tags, snippet-anchored notes with `open`/`verify`/`resolved` status, IDE links, and Markdown prompt export with a Since Export diff filter.
+- **Read-only & zero repo pollution.** Binds strictly to `127.0.0.1` with a per-session bearer token, Host validation, and `realpath` repository sandboxing. Settings, caches, notes, and optional tags are stored under `%LOCALAPPDATA%\codescope` without touching target repositories.
+- **Source & Git review.** Eight VS Code Shiki themes with contrast calibration, virtualized rendering, AST outlines, Skeleton/Diff/Full folding, clean raw-source copy across folded blocks, resizable panes, and bilingual UI (`中文` / `English`). Review Working Tree, Staged, HEAD, Branch, or any commit from the Git commit graph inline or side by side, with whitespace filtering and semantic risk badges.
+- **Symbol relations, Peek & ego graphs.** `Ctrl+Click` opens inline definition Peek (`Exact` / `Candidate`). Clicking functions, structs, enums, fields, or parameters displays declared types, callers/users, and callees/dependencies alongside Calls, Types, and Files ego graphs with Diff blast-radius highlights.
+- **Accuracy-first Explain & Sidecar.** Copy local AST context (with cross-file callees) without an API key. Stream Fast or Deep explanations from any OpenAI-compatible provider (with optional proxy URL, auto-detected system/env proxy, connection test, cloud approval gate, Local Only mode, and prompt-hash cache). Deep review incorporates repository conventions (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`). Import Sidecar JSON for guided walkthroughs with zero-latency intent, tradeoffs, and risks.
+- **Diagnostics, notes & tags.** Six built-in AST rules, explicitly allowlisted external checkers, optional commit/file/symbol tags (quiet by default), snippet-reanchored review notes (`open` / `verify` / `resolved`), IDE handoff (`vscode://` / `cursor://` / `windsurf://`), and Markdown prompt export with Since Export filtering.
 
-## Usage
+## CLI Usage
 
 ```bash
 pnpm install && pnpm build
@@ -24,28 +26,26 @@ pnpm start
 pnpm start C:\path\to\repo
 ```
 
-- `--cwd` opens the current directory explicitly.
-- `--sidecar <filePath>` loads a Sidecar JSON into the first workspace opened in the session.
-- `--port <n>` sets the loopback port. With the flag omitted, CodeScope tries `4317` and uses an available port if it is busy. Use `0` to choose an available port immediately.
-- `--no-open` prints the session URL without opening a browser.
+- `--cwd`: Open the current working directory explicitly.
+- `--sidecar <filePath>`: Load a Sidecar JSON into the initial workspace.
+- `--port <n>`: Set the loopback port (defaults to `4317`, automatically falls back to a free port if busy; `0` picks an ephemeral port immediately).
+- `--no-open`: Print the session URL without opening a browser.
 
 ## Shortcuts
 
 - `Ctrl+K`: Jump to file or symbol
 - `Ctrl+F` / `Ctrl+G`: Find in file / Go to line
-- `Alt+↑` / `Alt+↓`: Jump to the previous or next diff hunk
-- `Ctrl+Click`: Peek at a definition
+- `Alt+↑` / `Alt+↓`: Jump to previous or next diff hunk
+- `Alt+←` / `Alt+→`: Navigate browser history
+- `Ctrl+Click`: Peek definition inline
 - `E`: Explain current selection
 - `Z`: Toggle clean view
 - `[` / `]`: Toggle navigation / inspector panes
-- `Esc`: Dismiss the topmost modal, search, Peek, action bar, or selection
+- `Esc`: Dismiss topmost modal, find bar, Peek, action bar, or selection
 
-## Verification
-
-The test suites in `packages/*/test/` are local and gitignored.
+## Build Check
 
 ```bash
 pnpm typecheck
 pnpm build
-pnpm test
 ```
