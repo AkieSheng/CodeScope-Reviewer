@@ -1,0 +1,19 @@
+{
+  "name": "codescope",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.22.0",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "tsc --noEmit && pnpm --filter @codescope/web typecheck",
+    "test": "pnpm --filter @codescope/server test && pnpm --filter @codescope/cli test && pnpm --filter @codescope/web test",
+    "start": "node packages/cli/dist/index.js",
+    "dev": "tsx packages/server/src/index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
