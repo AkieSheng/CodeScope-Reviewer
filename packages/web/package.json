@@ -1,0 +1,29 @@
+{
+  "name": "@codescope/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { "./dist/index.html": "./dist/index.html" },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@codescope/shared": "workspace:*",
+    "@tanstack/react-virtual": "^3.13.12",
+    "@xyflow/react": "^13.1.0",
+    "elkjs": "^0.12.2",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "shiki": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "vite": "^7.3.0"
+  }
+}
